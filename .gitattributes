@@ -1,0 +1,6 @@
+# Keep LF everywhere: shell scripts break with CRLF, and generated adapters must
+# match what sync.py writes on every platform.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary

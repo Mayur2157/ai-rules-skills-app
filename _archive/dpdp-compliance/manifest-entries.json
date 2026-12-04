@@ -1,0 +1,14 @@
+{
+  "rule": {
+    "id": "dpdp-compliance",
+    "path": "rules/compliance/dpdp-compliance.md",
+    "scope": "glob",
+    "globs": ["**/*.tsx", "**/*.jsx", "**/*.vue", "**/*.svelte", "**/*.html", "**/*.ts", "**/*.js", "**/*.py", "**/*.go", "**/*.java", "**/*.kt", "**/*.rb", "**/*.php", "**/*.sql"],
+    "description": "India DPDP Act 2023 and Rules 2025: consent, notice, retention, rights, breach."
+  },
+  "skill": {
+    "id": "dpdp-compliance",
+    "path": "skills/dpdp-compliance/SKILL.md",
+    "when": "Personal data, consent, privacy, India users, auth and profile flows."
+  }
+}

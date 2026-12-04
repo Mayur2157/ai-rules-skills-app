@@ -1,0 +1,11 @@
+# Personal Claude Code settings (permissions you approved); never shared
+.claude/settings.local.json
+
+# Python bytecode from the pack's scripts
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini

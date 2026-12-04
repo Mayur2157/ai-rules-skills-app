@@ -1,0 +1,13 @@
+{
+  "id": "dpdp-compliance",
+  "kind": "legal",
+  "jurisdiction": "IN",
+  "last_verified": "2026-07-26",
+  "review_interval_days": 90,
+  "authoritative_sources": [
+    "https://www.meity.gov.in/",
+    "https://www.indiacode.nic.in/",
+    "https://egazette.gov.in/"
+  ],
+  "notes": "DPDP Act 2023 + DPDP Rules 2025 (G.S.R. 846(E), corrigendum G.S.R. 892(E)). Staggered commencement — several provisions were still inside their transition window at last verification. Re-check commencement dates, not just the text."
+}
