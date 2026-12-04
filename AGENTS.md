@@ -1,6 +1,6 @@
 # Agent Instructions
 
-This repository carries the **AI Rules & Skills pack v2**. Canonical content lives in `.agents/`. Platform adapters (`.cursor/rules/`, `.cursor/skills/`, `.claude/CLAUDE.md`, `.claude/skills/`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules`) are generated pointer files, marked with a `GENERATED` banner — never edit them. Other files in those folders (settings, MCP config, your own rules) belong to the project and are never touched.
+This repository carries the **AI Rules & Skills pack v2**. Its documentation is `.agents/README.md`. Canonical content lives in `.agents/`. Platform adapters (`.cursor/rules/`, `.cursor/skills/`, `.claude/CLAUDE.md`, `.claude/skills/`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules`) are generated pointer files, marked with a `GENERATED` banner — never edit them. Other files in those folders (settings, MCP config, your own rules) belong to the project and are never touched.
 
 ## Read before working
 
