@@ -179,7 +179,7 @@ def write(pairs: list[tuple[Path, str]], check: bool) -> tuple[int, int]:
                 failures += 1
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(body, encoding="utf-8")
+            path.write_bytes(body.encode("utf-8"))  # LF on every OS, matching .gitattributes
     return failures, conflicts
 
 
