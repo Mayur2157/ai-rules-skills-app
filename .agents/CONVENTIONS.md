@@ -16,7 +16,7 @@ Every normative statement is one or the other. No third category, no unmarked st
 
 Test for classification: *if an experienced engineer overrode this with a good reason, would you call the result a defect?* Yes → hard. No → soft.
 
-Identifiers: hard rules are `[H<n>]`, soft defaults are `[S<n>]`, numbered per file and stable across edits. Cite them in review comments (`violates frontend-standards H4`).
+Identifiers: hard rules are `[H<n>]`, soft defaults are `[S<n>]`, numbered per file and stable across edits. Cite them in review comments (`violates app-ui-standards H4`).
 
 ## Rule file format
 
@@ -25,9 +25,9 @@ Identifiers: hard rules are `[H<n>]`, soft defaults are `[S<n>]`, numbered per f
 id: kebab-case-id            # must match manifest.json
 title: Human Readable Title
 scope: always | glob
-globs: ["**/*.py"]           # [] when scope is always
-category: core|frontend|backend|ai|compliance
-version: 2.0.0
+globs: ["**/*.dart"]         # [] when scope is always; same list as manifest.json
+category: core|app|flutter|apple|platform
+version: 1.0.0
 updated: YYYY-MM-DD
 freshness: none | tracked    # tracked → an entry in config/freshness.json is required
 ---
@@ -58,5 +58,5 @@ Long material goes in `reference.md` beside the skill, loaded only when the skil
 
 1. Write `.agents/rules/<category>/<id>.md`.
 2. Add the entry to `.agents/manifest.json`.
-3. If it cites law, regulation, a vendor model, or a pricing/API surface, set `freshness: tracked` and add an entry to `.agents/config/freshness.json`.
+3. If it cites law, a store requirement, an SDK version, or an external standard, set `freshness: tracked` and add an entry to `.agents/config/freshness.json`.
 4. Run `.agents/scripts/sync.sh` then `.agents/scripts/validate.sh`.

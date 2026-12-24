@@ -27,26 +27,29 @@ with a one-line reason.
 
 | Rule | Applies to | Covers |
 |---|---|---|
-| `.agents/rules/frontend/frontend-standards.md` | `**/*.tsx`, `**/*.jsx`, `**/*.vue`, `**/*.svelte`, +4 more | Frontend quality floor: states, accessibility, validation, security, responsiveness. |
-| `.agents/rules/frontend/ui-redesign.md` | `**/*.tsx`, `**/*.jsx`, `**/*.vue`, `**/*.svelte`, +4 more | Improve existing UI without breaking it; aesthetic guidance is advisory only. |
-| `.agents/rules/backend/python-structure.md` | `**/*.py` | Python typing, logging, configuration, exceptions, and async patterns. |
-| `.agents/rules/backend/fastapi-structure.md` | `**/api/**/*.py`, `**/routers/**/*.py`, `**/main.py` | FastAPI routers, dependency injection, response models, error mapping. |
-| `.agents/rules/ai/ai-applications.md` | `**/core/**/*.py`, `**/services/**/*.py`, `**/prompts/**/*.py`, `**/agents/**/*.py` | LLM client wrappers, prompt management, retrieval pipelines, agent loops. |
-| `.agents/rules/ai/accuracy-validation.md` | `**/core/**/*.py`, `**/services/**/*.py`, `**/prompts/**/*.py`, `**/agents/**/*.py`, +1 more | Model output parsing, grounding, hallucination guards, evaluation. |
+| `.agents/rules/app/app-ui-standards.md` | `**/*.dart`, `**/*.swift` | Quality floor for app screens: states, offline, accessibility, text scaling, keyboard, window sizes. |
+| `.agents/rules/app/ui-redesign.md` | `**/*.dart`, `**/*.swift` | Improve an existing app's UI without breaking it; aesthetic guidance is advisory only. |
+| `.agents/rules/app/app-security.md` | `**/*.dart`, `**/*.swift`, `**/*.kt`, `**/pubspec.yaml`, +3 more | Secrets, secure storage, HTTPS, deep links, WebViews, permissions, signing keys. |
+| `.agents/rules/flutter/flutter-structure.md` | `**/*.dart`, `**/pubspec.yaml`, `**/analysis_options.yaml` | Flutter layers, state, async safety, disposal, isolates, typed failures, tests. |
+| `.agents/rules/apple/swift-structure.md` | `**/*.swift` | Swift concurrency, optionals, memory, SwiftUI state, native code in Flutter apps. |
+| `.agents/rules/platform/mobile-platforms.md` | `**/android/**`, `**/ios/**` | Android and iOS lifecycle, permissions, background work, system bars, native handlers. |
+| `.agents/rules/platform/desktop-platforms.md` | `**/windows/**`, `**/linux/**`, `**/macos/**` | Windows, Linux and macOS windows, files, shortcuts, sandboxing, updates. |
 
 ## Skills — read the matching one before specialized work
 
 | Skill | When |
 |---|---|
-| `.agents/skills/project-kickoff/SKILL.md` | New software product or major feature, before planning or implementation. |
+| `.agents/skills/project-kickoff/SKILL.md` | New app or major feature, before planning or implementation. |
 | `.agents/skills/collaboration-workflow/SKILL.md` | Starting or resuming work, handoffs, decision records, verification, session close. |
 | `.agents/skills/lean-review/SKILL.md` | Reviewing a diff or PR, auditing a repo, or listing deferred `shortcut:` markers. Report-only. |
-| `.agents/skills/frontend-standards/SKILL.md` | UI, pages, forms, components, accessibility, frontend review. |
-| `.agents/skills/ui-redesign/SKILL.md` | Upgrading an existing site or app's look and feel without changing its stack. |
-| `.agents/skills/python-ai-applications/SKILL.md` | Python LLM, RAG, agent, or FastAPI AI work. |
+| `.agents/skills/app-ui/SKILL.md` | Building or reviewing screens, forms, components, accessibility, or layout for phone, tablet and desktop. |
+| `.agents/skills/ui-redesign/SKILL.md` | Upgrading an existing app's look and feel without changing its stack. |
+| `.agents/skills/flutter-apps/SKILL.md` | Writing or reviewing Dart or Flutter code, adding a plugin, or adding a platform. |
+| `.agents/skills/swift-apps/SKILL.md` | Swift code, Apple-only features, widgets and extensions, or native SwiftUI apps. |
+| `.agents/skills/app-release/SKILL.md` | Signing, versioning, packaging, store submission, or a rejected release. |
 
 ## Freshness
 
-Rules marked `freshness: tracked` cite law, vendor models, or external
-standards and go stale. Run `.agents/scripts/check-freshness.sh` before relying on
+Content marked `freshness: tracked` cites store requirements, SDK versions, or
+external standards, and goes stale. Run `.agents/scripts/check-freshness.sh` before relying on
 them, and say so in your response when an entry is past due.

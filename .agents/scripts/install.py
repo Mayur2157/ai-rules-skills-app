@@ -71,7 +71,7 @@ def project_config(dest: Path) -> dict[str, bytes | None]:
                 say(f"✓ kept the project's own {key} in {rel}: {', '.join(e['id'] for e in own)}")
             if key == "entries" and defaults in keep:
                 # This date says when defaults.md was checked, so it stays with the kept file.
-                checked = {e["id"]: e for e in project.get(key, []) if e["id"] == "model-defaults"}
+                checked = {e["id"]: e for e in project.get(key, []) if e["id"] == "tech-defaults"}
                 merged[key] = [checked.get(e["id"], e) for e in merged[key]]
                 changed = changed or bool(checked)
         if changed:

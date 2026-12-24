@@ -1,6 +1,6 @@
 # Agent Instructions
 
-This repository carries the **AI Rules & Skills pack v2**. Its documentation is `.agents/README.md`. Canonical content lives in `.agents/`. Platform adapters (`.cursor/rules/`, `.cursor/skills/`, `.claude/CLAUDE.md`, `.claude/skills/`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules`) are generated pointer files, marked with a `GENERATED` banner — never edit them. Other files in those folders (settings, MCP config, your own rules) belong to the project and are never touched.
+This repository carries the **AI Rules & Skills pack, app edition** (Flutter and Swift; mobile and desktop). Its documentation is `.agents/README.md`. Canonical content lives in `.agents/`. Platform adapters (`.cursor/rules/`, `.cursor/skills/`, `.claude/CLAUDE.md`, `.claude/skills/`, `.github/copilot-instructions.md`, `.windsurfrules`, `.clinerules`) are generated pointer files, marked with a `GENERATED` banner — never edit them. Other files in those folders (settings, MCP config, your own rules) belong to the project and are never touched.
 
 ## Read before working
 
@@ -43,12 +43,13 @@ Applied when files match:
 
 | Rule | Applies to |
 |---|---|
-| `.agents/rules/frontend/frontend-standards.md` | Frontend source |
-| `.agents/rules/frontend/ui-redesign.md` | Frontend source |
-| `.agents/rules/backend/python-structure.md` | `**/*.py` |
-| `.agents/rules/backend/fastapi-structure.md` | `**/api/**`, `**/routers/**`, `**/main.py` |
-| `.agents/rules/ai/ai-applications.md` | `**/core/**`, `**/services/**`, `**/prompts/**`, `**/agents/**` |
-| `.agents/rules/ai/accuracy-validation.md` | The above plus `**/api/**` |
+| `.agents/rules/app/app-ui-standards.md` | `**/*.dart`, `**/*.swift` |
+| `.agents/rules/app/ui-redesign.md` | `**/*.dart`, `**/*.swift` |
+| `.agents/rules/app/app-security.md` | Dart, Swift, Kotlin, `pubspec.yaml`, Android manifest, plists, entitlements |
+| `.agents/rules/flutter/flutter-structure.md` | `**/*.dart`, `pubspec.yaml`, `analysis_options.yaml` |
+| `.agents/rules/apple/swift-structure.md` | `**/*.swift` |
+| `.agents/rules/platform/mobile-platforms.md` | `**/android/**`, `**/ios/**` |
+| `.agents/rules/platform/desktop-platforms.md` | `**/windows/**`, `**/linux/**`, `**/macos/**` |
 
 ## Skills
 
@@ -56,17 +57,19 @@ Read the matching skill before specialized work.
 
 | Skill | When |
 |---|---|
-| `.agents/skills/project-kickoff/` | New product or major feature, before planning |
+| `.agents/skills/project-kickoff/` | New app or major feature, before planning |
 | `.agents/skills/collaboration-workflow/` | Sessions, handoffs, decisions, verification |
 | `.agents/skills/lean-review/` | Review a diff, audit a repo, list `shortcut:` debt |
-| `.agents/skills/frontend-standards/` | UI, forms, components, accessibility, review |
-| `.agents/skills/ui-redesign/` | Upgrading existing UI without changing the stack |
-| `.agents/skills/python-ai-applications/` | Python LLM, RAG, agents, FastAPI |
+| `.agents/skills/app-ui/` | Screens, forms, components, accessibility, layout |
+| `.agents/skills/ui-redesign/` | Upgrading an existing app's UI without changing the stack |
+| `.agents/skills/flutter-apps/` | Dart and Flutter code, plugins, platforms |
+| `.agents/skills/swift-apps/` | Swift code, widgets and extensions, native SwiftUI apps |
+| `.agents/skills/app-release/` | Signing, packaging, store submission |
 
 ## Configuration
 
-- `.agents/config/defaults.md` — tunable technology defaults. **Everything in it is soft.** No model identifier is hardcoded anywhere else.
-- `.agents/config/freshness.json` — staleness register for legal, vendor, and standards content. Run `.agents/scripts/check-freshness.sh` before relying on tracked material.
+- `.agents/config/defaults.md` — tunable technology defaults. **Everything in it is soft.**
+- `.agents/config/freshness.json` — staleness register for store, SDK, and standards content. Run `.agents/scripts/check-freshness.sh` before relying on tracked material.
 
 ## Maintenance
 

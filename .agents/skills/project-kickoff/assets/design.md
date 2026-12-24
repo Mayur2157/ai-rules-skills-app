@@ -7,10 +7,14 @@
 ## Information architecture
 ## Screens and states
 
-Each screen documents loading, empty, error, and success. See `frontend-standards` H1.
+Each screen documents loading, empty, error, success, and offline. See `app-ui-standards` H1 and H2.
 
 ## Interaction behavior
-## Responsive behavior
+## Navigation and layout per window class
+## Platform differences
+
+What deliberately differs between Android, iOS, Windows, Linux, and macOS.
+
 ## Accessibility
 
 Target and the criteria that apply to this product's surfaces.

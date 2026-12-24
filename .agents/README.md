@@ -1,21 +1,10 @@
-# AI Rules & Skills v2
+# AI Rules & Skills — App Edition
 
-A portable rules-and-skills pack for AI coding agents. Copy it into a project root and the agent inherits a consistent engineering standard: planning gates, session discipline, a frontend quality floor, and Python/FastAPI/AI structure.
+A portable rules-and-skills pack for AI coding agents that build apps: Android and iOS, and Windows, Linux, and macOS desktop. Flutter is the main framework. Swift covers native Apple code inside Flutter apps, and fully native Apple apps.
 
-**v2 exists to fix six structural problems in v1:** duplicated skill trees, no rule precedence, no distinction between requirements and preferences, hardcoded vendor model names, legal content with no expiry, and workflow rules strict enough to be routinely ignored.
+Copy it into a project root and the agent inherits a consistent engineering standard: planning gates, session discipline, an app UI and accessibility floor, app security, platform behaviour, and release preparation.
 
-## What changed from v1
-
-| v1 | v2 |
-|---|---|
-| Skills duplicated in `.agents/skills/` and `.cursor/skills/` | One canonical tree in `.agents/`. Platform adapters (Cursor, Claude Code, Copilot, Windsurf, Cline) are generated pointers. A duplicate is a build failure. |
-| No conflict resolution — five always-on rules, unordered | `.agents/PRIORITY.md`: a 7-level hierarchy, rule-vs-rule tie-breakers, and a table of pre-resolved conflicts. |
-| Requirements and preferences written in the same voice | Every statement is `[H<n>]` hard or `[S<n>]` soft. Enforced by the validator. |
-| Embedding model names, `chunk_size=512`, `max_iterations=10` hardcoded in rule files | All in `.agents/config/defaults.md`, dated and soft. Model literals elsewhere are flagged. |
-| Legal and vendor reference content with no expiry | `.agents/config/freshness.json` register. `check-freshness.sh` fails on overdue legal content; `validate.sh` warns. |
-| Review after *any* file change; explain before *every* change; exactly one question per turn | Review per coherent unit; explanation scaled to change class; 1–3 related questions per turn. |
-| Two documentation systems (`agentic/` and root) with overlapping ownership | An explicit ownership table. Architecture of record has exactly one home. |
-| Verification rule hardcoded to one vendor tool | Capability-based tiers; the tool is a per-project adapter and the rule is inert without one. |
+This edition has no rules for servers, web pages, or AI pipelines. Projects of that kind use the separate Python and AI pack. **Do not install both in one project**: they share file names (`manifest.json`, `defaults.md`, `ui-redesign`), so you would end up with a mix of the two.
 
 ## Supported AI IDEs & Tools
 
@@ -74,10 +63,11 @@ The scripts need Python 3.9+. The `.sh` wrappers try `python3`, then `python`, t
 │   ├── rules/
 │   │   ├── core/                    precedence, minimal-change, kickoff,
 │   │   │                            collaboration, verification
-│   │   ├── frontend/                standards, redesign
-│   │   ├── backend/                 python, fastapi
-│   │   └── ai/                      applications, accuracy
-│   ├── skills/                      6 skills + references + kickoff templates
+│   │   ├── app/                     UI standards, redesign, security
+│   │   ├── flutter/                 Dart and Flutter structure
+│   │   ├── apple/                   Swift structure
+│   │   └── platform/                mobile, desktop
+│   ├── skills/                      8 skills + references + kickoff templates
 │   └── scripts/                     sync, validate, check-freshness, run-python
 ├── .cursor/rules, .cursor/skills    GENERATED — Cursor rules & skills
 ├── .claude/CLAUDE.md, .claude/skills GENERATED — Claude Code adapter
@@ -95,13 +85,13 @@ sh .agents/install.sh                # after copying in or editing .agents/ — 
 .agents/scripts/check-freshness.sh   # weekly, and before relying on tracked content
 ```
 
-`validate.sh` checks that the manifest and filesystem agree, that frontmatter is complete and consistent, that every normative bullet carries a hard/soft marker with a unique ID, that no generated file duplicates canonical content or has been hand-edited, that tracked content is registered (overdue entries are a warning), and that no vendor model identifier appears outside `defaults.md`.
+`validate.sh` checks that the manifest and filesystem agree, that frontmatter is complete and matches the manifest, that every normative bullet carries a hard/soft marker with a unique ID, that no generated file duplicates canonical content or has been hand-edited, and that tracked content is registered (overdue entries are a warning).
 
 ## Adding a rule
 
 1. Write `.agents/rules/<category>/<id>.md` following the format in `CONVENTIONS.md`.
 2. Register it in `.agents/manifest.json`.
-3. If it cites law, a vendor model, or an external standard, set `freshness: tracked` and add an entry to `.agents/config/freshness.json`.
+3. If it cites law, a store requirement, an SDK version, or an external standard, set `freshness: tracked` and add an entry to `.agents/config/freshness.json`.
 4. `.agents/scripts/sync.sh && .agents/scripts/validate.sh`
 
 ## CI
@@ -111,7 +101,7 @@ sh .agents/install.sh                # after copying in or editing .agents/ — 
   run: python3 .agents/scripts/validate.py
 ```
 
-`validate.py` does not fail on dates, so a build cannot turn red just because the calendar moved. Run `.agents/scripts/check-freshness.py` as a separate scheduled job; it exits non-zero when legal content is overdue.
+`validate.py` does not fail on dates, so a build cannot turn red just because the calendar moved. Run `.agents/scripts/check-freshness.py` as a separate scheduled job; it exits non-zero when legal content is overdue, and lists overdue store requirements without failing.
 
 ## Credits
 
@@ -119,4 +109,4 @@ sh .agents/install.sh                # after copying in or editing .agents/ — 
 
 ## What this pack does not do
 
-It does not make an agent's output correct, and it is not legal advice. It ships no jurisdiction-specific privacy-law rule; add one under `.agents/rules/compliance/` with `freshness: tracked` if a project needs it. A retired India DPDP rule and reference is kept in `_archive/dpdp-compliance/` (not loaded by any agent).
+It does not make an agent's output correct, and it is not legal advice. It does not replace testing on real devices: iOS and macOS apps can only be built on a Mac. The Swift examples were written without a compiler; build them before relying on them. It ships no privacy-law rule; add one under `.agents/rules/compliance/` with `freshness: tracked` if a project needs it. A retired India DPDP rule is kept in `_archive/dpdp-compliance/` (not loaded by any agent).

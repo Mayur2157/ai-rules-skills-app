@@ -4,13 +4,12 @@ Structural validation for the AI Rules & Skills pack.
 
 Checks:
   1. Manifest and filesystem agree — no orphans, no missing files
-  2. Rule frontmatter is complete and matches the manifest
+  2. Rule frontmatter is complete and matches the manifest, globs included
   3. Every normative bullet is marked [H<n>] or [S<n>]; IDs are unique per file
   4. No duplicate content between .agents/ and generated adapters
   5. Generated adapters are not stale (delegates to sync.py --check)
   6. Every `freshness: tracked` file has a register entry (overdue entries warn;
      check-freshness.py is the blocking check)
-  7. No hardcoded vendor model identifiers outside config/defaults.md
 
     python3 .agents/scripts/validate.py
 """
@@ -34,10 +33,6 @@ import sync  # noqa: E402  — sibling script; the single source of what is gene
 REQUIRED_FRONTMATTER = ["id", "title", "scope", "globs", "category", "version", "updated", "freshness"]
 NORMATIVE = re.compile(r"^\s*[-*]\s+\*\*\[([HS])(\d+)\]\*\*")
 BULLET = re.compile(r"^\s*[-*]\s+")
-MODEL_LITERAL = re.compile(
-    r"\b(gpt-[0-9][\w.-]*|claude-[a-z0-9][\w.-]*|gemini-[0-9][\w.-]*|"
-    r"text-embedding-[0-9][\w.-]*|o[0-9]-[\w.-]+)\b"
-)
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -97,6 +92,13 @@ def check_rules(m: dict) -> dict[str, str]:
             err(f"{rel}: frontmatter id '{fm.get('id')}' != manifest id '{rule['id']}'")
         if fm.get("scope") != rule["scope"]:
             err(f"{rel}: frontmatter scope '{fm.get('scope')}' != manifest scope '{rule['scope']}'")
+        try:
+            globs = json.loads(fm.get("globs", "null"))
+        except json.JSONDecodeError:
+            globs = None  # reported as a mismatch: the format is ["a", "b"]
+        if globs != rule["globs"]:
+            err(f"{rel}: frontmatter globs {fm.get('globs')} != manifest globs "
+                f"{json.dumps(rule['globs'])}")
         if rule["scope"] == "always" and rule["globs"]:
             err(f"{rel}: scope is always but manifest declares globs")
         if rule["scope"] == "glob" and not rule["globs"]:
@@ -211,17 +213,6 @@ def check_freshness(tracked: dict[str, str]) -> None:
                  "Re-verify before relying on it (see check-freshness.sh).")
 
 
-def check_no_model_literals() -> None:
-    allowed = AGENTS / "config" / "defaults.md"
-    for p in list(AGENTS.rglob("*.md")):
-        if p == allowed:
-            continue
-        for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-            for match in MODEL_LITERAL.finditer(line):
-                warn(f"{p.relative_to(ROOT)}:{i}: vendor model identifier "
-                     f"'{match.group(0)}' outside config/defaults.md")
-
-
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -233,7 +224,6 @@ def main() -> int:
     check_no_duplicate_content(manifest)
     check_adapters_current()
     check_freshness(tracked)
-    check_no_model_literals()
 
     for w in warnings:
         print(f"WARN  {w}")

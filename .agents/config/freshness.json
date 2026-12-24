@@ -1,35 +1,63 @@
 {
-  "$comment": "Machine-checked staleness register. .agents/scripts/validate.sh fails when an entry is past due. Every rule or skill with `freshness: tracked` needs an entry here.",
+  "$comment": "Machine-checked staleness register. .agents/scripts/check-freshness.sh fails when a legal entry is past due; validate.sh only warns. Every rule or skill with `freshness: tracked` needs an entry here.",
   "policy": {
     "legal_review_interval_days": 90,
+    "store_review_interval_days": 90,
     "vendor_review_interval_days": 180,
     "default_review_interval_days": 365
   },
   "entries": [
     {
-      "id": "model-defaults",
+      "id": "tech-defaults",
       "kind": "vendor",
-      "last_verified": "2026-08-30",
+      "last_verified": "2026-12-24",
       "review_interval_days": 180,
       "authoritative_sources": [
-        "provider model documentation",
-        "provider deprecation/changelog page"
+        "https://docs.flutter.dev/reference/supported-platforms",
+        "https://docs.flutter.dev/app-architecture/recommendations",
+        "https://pub.dev/",
+        "https://www.swift.org/blog/"
       ],
-      "notes": "Embedding model identifiers and temperature guidance in config/defaults.md.",
+      "notes": "Package choices, OS version floors and window size classes in config/defaults.md, and the code in the Flutter and Swift references.",
       "covers": [
-        "ai-applications",
-        "python-ai-applications"
+        "flutter-structure",
+        "flutter-apps",
+        "swift-apps"
       ]
     },
     {
-      "id": "frontend-standards",
+      "id": "store-policies",
+      "kind": "vendor",
+      "last_verified": "2026-12-24",
+      "review_interval_days": 90,
+      "authoritative_sources": [
+        "https://developer.apple.com/news/upcoming-requirements/",
+        "https://developer.apple.com/app-store/review/guidelines/",
+        "https://developer.android.com/google/play/requirements/target-sdk",
+        "https://learn.microsoft.com/en-us/windows/msix/package/signing-package-overview"
+      ],
+      "notes": "Store submission, signing and target SDK requirements. Apple and Google change these several times a year.",
+      "covers": [
+        "app-release",
+        "mobile-platforms",
+        "desktop-platforms"
+      ]
+    },
+    {
+      "id": "accessibility",
       "kind": "standard",
-      "last_verified": "2026-08-30",
+      "last_verified": "2026-12-24",
       "review_interval_days": 365,
       "authoritative_sources": [
-        "https://www.w3.org/WAI/standards-guidelines/wcag/"
+        "https://www.w3.org/TR/wcag2mobile-22/",
+        "https://developer.apple.com/design/human-interface-guidelines/accessibility",
+        "https://docs.flutter.dev/ui/accessibility"
       ],
-      "notes": "WCAG version target and success criteria references."
+      "notes": "WCAG version target and platform control sizes. The W3C mobile guidance was a draft note at last check.",
+      "covers": [
+        "app-ui-standards",
+        "app-ui"
+      ]
     }
   ]
 }

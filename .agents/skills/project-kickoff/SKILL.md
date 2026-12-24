@@ -23,7 +23,7 @@ A "major feature" changes the data model, adds a user-facing surface, introduces
 
 ### 1. Orient before asking
 
-Read the repository first: existing code, README, any `agentic/` documents, package manifests, migration history, deployed configuration. Never ask what the repository already answers. Say what you learned and what remains unknown.
+Read the repository first: existing code, README, any `agentic/` documents, `pubspec.yaml`, the platform folders, native projects, store configuration. Never ask what the repository already answers. Say what you learned and what remains unknown.
 
 ### 2. Discovery
 
@@ -32,7 +32,11 @@ Ask one to three tightly related questions per turn, one decision per question. 
 - Problem and who has it
 - Users and their current workaround
 - Scope boundary — what this explicitly does not do
-- Critical constraints: platform, stack, deadline, budget, team, compliance
+- Target platforms (Android, iOS, Windows, Linux, macOS), which comes first, and the oldest OS version to support
+- Offline: what must work without a network, and what happens when two devices change the same thing
+- Distribution: stores, direct download, or inside one company; which developer accounts exist; is there a Mac to build iOS and macOS
+- The server: does it exist, who owns it, is its API documented
+- Critical constraints: stack, deadline, budget, team, compliance
 - Data: what personal data is involved, if any, and which privacy law applies
 - Success: how anyone will know this worked
 - Risks the user already suspects

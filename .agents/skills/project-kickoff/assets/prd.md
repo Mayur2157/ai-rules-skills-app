@@ -12,6 +12,7 @@
 ## Functional requirements
 ## Non-functional requirements
 ## Success metrics
+## Target platforms and distribution
 ## Constraints and dependencies
 ## Risks and mitigations
 ## Open questions

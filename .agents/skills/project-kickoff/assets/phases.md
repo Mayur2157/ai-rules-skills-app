@@ -13,7 +13,7 @@ Each phase contains:
 - Objective and scope
 - Dependencies
 - Deliverables
-- Verification steps
+- Verification steps, per platform
 - Exit criteria
 - Current status
 

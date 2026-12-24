@@ -21,7 +21,7 @@ id: own-rule
 title: Own Rule
 scope: glob
 globs: ["**/*.sql"]
-category: backend
+category: data
 version: 1.0.0
 updated: 2026-01-01
 freshness: tracked
@@ -73,13 +73,14 @@ def test_update_keeps_project_configuration(project: Path) -> None:
     manifest, freshness = agents / "manifest.json", agents / "config" / "freshness.json"
     defaults = agents / "config" / "defaults.md"
 
-    # What the project owns: tuned defaults, its own rule, when it checked its models.
-    tuned = defaults.read_text(encoding="utf-8").replace("512 tokens", "900 tokens")
-    assert "900 tokens" in tuned
+    # What the project owns: tuned defaults, its own rule, when it checked its defaults.
+    tuned = defaults.read_text(encoding="utf-8").replace("| 15 s |", "| 40 s |")
+    assert "| 40 s |" in tuned
     defaults.write_text(tuned, encoding="utf-8")
-    own = agents / "rules" / "backend" / "own-rule.md"
+    own = agents / "rules" / "data" / "own-rule.md"
+    own.parent.mkdir()
     own.write_text(OWN_RULE, encoding="utf-8")
-    own_entry = {"id": "own-rule", "path": "rules/backend/own-rule.md", "scope": "glob",
+    own_entry = {"id": "own-rule", "path": "rules/data/own-rule.md", "scope": "glob",
                  "globs": ["**/*.sql"], "description": "Ours — not the pack's."}
     own_fresh = {"id": "own-rule", "kind": "standard", "last_verified": "2026-01-01",
                  "review_interval_days": 36500, "authoritative_sources": []}
@@ -87,11 +88,11 @@ def test_update_keeps_project_configuration(project: Path) -> None:
     def change_manifest(m: dict) -> None:
         by_id(m["rules"])["minimal-change"]["description"] = "text from an older pack"
         m["rules"].append(own_entry)
-        m["rules"].append({**own_entry, "id": "deleted", "path": "rules/backend/deleted.md"})
+        m["rules"].append({**own_entry, "id": "deleted", "path": "rules/data/deleted.md"})
 
     def change_freshness(f: dict) -> None:
-        by_id(f["entries"])["model-defaults"]["last_verified"] = "2025-01-01"
-        by_id(f["entries"])["frontend-standards"]["last_verified"] = "2025-01-01"
+        by_id(f["entries"])["tech-defaults"]["last_verified"] = "2025-01-01"
+        by_id(f["entries"])["store-policies"]["last_verified"] = "2025-01-01"
         f["entries"].append(own_fresh)
 
     edit_json(manifest, change_manifest)
@@ -111,9 +112,9 @@ def test_update_keeps_project_configuration(project: Path) -> None:
         entries = by_id(load(freshness)["entries"])
         assert entries["own-rule"] == own_fresh
         # The check date describes the defaults.md that was kept, not the pack's.
-        assert entries["model-defaults"]["last_verified"] == "2025-01-01"
+        assert entries["tech-defaults"]["last_verified"] == "2025-01-01"
         pack_entries = by_id(load(PACK / "config" / "freshness.json")["entries"])
-        assert entries["frontend-standards"] == pack_entries["frontend-standards"]
+        assert entries["store-policies"] == pack_entries["store-policies"]
 
 
 def test_unreadable_manifest_stops_before_changing_anything(project: Path) -> None:

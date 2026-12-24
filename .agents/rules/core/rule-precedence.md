@@ -24,5 +24,5 @@ Load this before acting on any other rule. It is the tiebreaker, and it is short
 
 ## Soft defaults
 
-- **[S1]** When citing a rule to the user, use its identifier (`frontend-standards H4`) rather than paraphrasing.
+- **[S1]** When citing a rule to the user, use its identifier (`app-ui-standards H4`) rather than paraphrasing.
 - **[S2]** If a rule seems wrong for the project rather than wrong for the task, say so once and offer to amend the rule instead of quietly working around it.

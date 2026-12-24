@@ -134,8 +134,8 @@ def generic_instructions_index(title: str, m: dict) -> str:
     for s in m["skills"]:
         lines.append(f"| `.agents/{s['path']}` | {s['when']} |")
     lines += ["", "## Freshness", "",
-              "Rules marked `freshness: tracked` cite law, vendor models, or external",
-              "standards and go stale. Run `.agents/scripts/check-freshness.sh` before relying on",
+              "Content marked `freshness: tracked` cites store requirements, SDK versions, or",
+              "external standards, and goes stale. Run `.agents/scripts/check-freshness.sh` before relying on",
               "them, and say so in your response when an entry is past due.", ""]
     return "\n".join(lines)
 

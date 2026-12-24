@@ -7,7 +7,7 @@ description: Review a diff, audit a whole repo, or collect the `shortcut:` debt 
 
 Three modes, all report-only: **review** a change, **audit** a repo, or collect the **debt** ledger. Order of importance: correct, safe, holds under load, tested, fast, lean. Lean still matters: every extra line must be read, tested and fixed later.
 
-This is the tier 2 self-review procedure of `code-verification`, and a full report the user asked for: give it in full. Cite this pack's rules by ID when a finding breaks one (`frontend-standards H6`).
+This is the tier 2 self-review procedure of `code-verification`, and a full report the user asked for: give it in full. Cite this pack's rules by ID when a finding breaks one (`app-security H2`).
 
 Adapted from Ponytail (MIT, © 2026 DietrichGebert); see `.agents/THIRD_PARTY_NOTICES.md`.
 
@@ -15,15 +15,15 @@ Adapted from Ponytail (MIT, © 2026 DietrichGebert); see `.agents/THIRD_PARTY_NO
 
 **Review mode.** Review what the user names: uncommitted or staged changes, a branch, a PR, or files. Nothing named: the uncommitted changes, or the last commit if there are none. Read the diff, then the code it touches: callers of every changed function, the functions it calls, the tests. A change can break code it does not touch. When a signature, return value or behavior changes, grep every caller.
 
-**Audit mode.** Audit what the user names: a folder, a package, or the whole repo. Read the README, build and deploy config, dependency list, entry points (main, routes, handlers, jobs, CLI commands) and tests. In a big repo, go deep where a mistake costs the most (input from users, money, auth, data writes, background jobs, shared state), not file by file, and say what you did not read.
+**Audit mode.** Audit what the user names: a folder, a package, or the whole repo. Read the README, build and deploy config, dependency list, entry points (`main.dart`, `@main`, routes, deep links, background tasks, platform channels) and tests. In a big repo, go deep where a mistake costs the most (input from users, money, auth, data writes, background jobs, shared state), not file by file, and say what you did not read.
 
-**Both.** Trace the real flow: where data comes in, what is stored, what goes out. Find the expected load in the repo (README, deploy config): one person running a script, or many users and processes at once. Judge scale against that, and say which load you assumed. Read the project's `agentic/` documents if they exist: a change that contradicts an approved document is a finding.
+**Both.** Trace the real flow: where data comes in, what is stored, what goes out. Find what the app must cope with (README, store listing, minimum OS versions): how much data one user collects, how slow the oldest device is, which platforms ship. Judge against that, and say what you assumed. Read the project's `agentic/` documents if they exist: a change that contradicts an approved document is a finding.
 
 ## 2. Look for
 
 1. **Bug:** wrong result, crash, missed edge case (empty, zero, last item, rounding, time zones), a caller broken by the change, a fix applied in one caller while the shared function stays broken (`minimal-change` H2), the same rule applied differently in two places.
 2. **Risk:** security holes (injection, weak randomness, secrets in code, missing checks on user input), data loss (errors swallowed, writes in the wrong order, no transaction).
-3. **Scale:** fine for one user, wrong for many: check-then-write races, the same work done by every process, memory or lists that only grow, a query per item, O(n²) on big input, per-process state that must be shared.
+3. **Lifecycle and scale:** fine in a demo, wrong in daily use: work lost when the system ends the app, an `await` that finishes after the screen is gone, a controller, subscription, or closure never released, blocking work on the UI thread, memory or lists that only grow, a query per item, two copies of a desktop app writing the same file, code that works on one platform only.
 4. **Missing test:** risky logic (a branch, a parser, money, security, data writes, a bug fix) with no test that fails when it breaks (`minimal-change` H3). One good test, not coverage.
 5. **Speed:** big slowdowns are problems. Small wins (work repeated in a hot loop) are suggestions.
 6. **Lean:** code that should not exist or should be smaller.
@@ -38,7 +38,7 @@ Adapted from Ponytail (MIT, © 2026 DietrichGebert); see `.agents/THIRD_PARTY_NO
 
 - Every finding needs a concrete case: "this input or situation leads to this wrong result". No case, no finding.
 - Re-read the lines and confirm: the caller exists, the value can really be empty. Before calling code unused, grep the whole tree, including tests, fixtures, config, and string or dynamic references.
-- A `shortcut:` comment that names its limit (`minimal-change` H5) is a decision, not a finding, unless the expected load already crosses it.
+- A `shortcut:` comment that names its limit (`minimal-change` H5) is a decision, not a finding, unless the expected use already crosses it.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never add layers, frameworks or config the problem does not need.
 - No style taste, no "consider", no vague worries.
 
@@ -46,21 +46,21 @@ Adapted from Ponytail (MIT, © 2026 DietrichGebert); see `.agents/THIRD_PARTY_NO
 
 Very simple English: short sentences, everyday words. Explain a technical term the first time you use it. The reader may never have seen this code.
 
-Start with `What this change does:` (review) or `What this repo does:` plus the load you assumed (audit), in two or three sentences.
+Start with `What this change does:` (review) or `What this repo does:` plus the use you assumed (audit), in two or three sentences.
 
 Then the findings in three groups, skipping empty groups:
-- **Must fix:** bug, security, data loss, breaks at the expected load, violates a hard rule.
+- **Must fix:** bug, security, data loss, breaks in the expected use, violates a hard rule.
 - **Should fix:** risky code without a test, real slowness, duplication, a function that mixes jobs, code that should not exist.
 - **Nice to have:** small speed-ups, shorter forms.
 
 Number findings across all groups, so the user can say "fix 2 and 5". In audit mode, at most 20; say how many smaller ones you left out. Every finding has four parts, one or two short sentences each:
 
 ```md
-2. **Orders land on the wrong day** (`billing/close_day.py:40-52`)
-   - **What this is:** At midnight this job closes the day and bills that day's orders.
-   - **Problem:** It takes "today" from the server clock, which runs in UTC. An order placed at 00:30 in Berlin is billed on the day before.
-   - **Fix:** Compute the day once in the shop's time zone. One line, nothing else changes.
-   - **If we skip it:** Late orders show the wrong date, and accounting fixes them by hand.
+2. **A half-written note disappears** (`lib/features/notes/ui/note_page.dart:40-52`)
+   - **What this is:** This screen saves a note when the user leaves it.
+   - **Problem:** It saves only in `dispose`. If the user switches to another app and the phone ends ours to free memory, `dispose` never runs.
+   - **Fix:** Also save when the app is hidden, with `AppLifecycleListener`. A few lines, nothing else changes.
+   - **If we skip it:** People lose text after answering a call, and blame the app.
 ```
 
 End with:
