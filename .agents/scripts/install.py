@@ -6,7 +6,9 @@ Install or update the AI Rules & Skills pack in a project, in one step.
     sh /path/to/pack/.agents/install.sh <project>  # copy the pack into <project>, then install
 
 Steps, each safe to re-run:
-  1. Copy this .agents/ into the project (only when a project path is given).
+  1. Copy this .agents/ into the project (only when a project path is given). On an
+     update, the project's config/defaults.md and the entries it added to manifest.json
+     and config/freshness.json are kept; every other pack file is replaced.
   2. Add or refresh the managed block in the project's AGENTS.md. Text outside the
      <!-- ai-rules:start --> ... <!-- ai-rules:end --> markers is never touched.
   3. Keep personal Claude Code settings out of git (.gitignore).
@@ -15,6 +17,7 @@ Steps, each safe to re-run:
 """
 from __future__ import annotations
 
+import json
 import shutil
 import subprocess
 import sys
@@ -30,16 +33,72 @@ def say(msg: str) -> None:
     print(msg, flush=True)
 
 
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def project_config(dest: Path) -> dict[str, bytes | None]:
+    """What an update must not overwrite: {path in .agents/: merged content, None = keep as is}.
+
+    Pack entries always come from the new pack, because the files they describe are
+    replaced too. Entries the pack does not have belong to the project.
+    """
+    keep: dict[str, bytes | None] = {}
+    if not dest.exists():
+        return keep
+
+    defaults = "config/defaults.md"
+    if (dest / defaults).exists():
+        old, new = ((root / defaults).read_text(encoding="utf-8") for root in (dest, PACK))
+        if old != new:
+            keep[defaults] = None
+            say(f"✓ kept the project's {defaults}. It differs from the pack's; to see "
+                f"what is new, compare it with {PACK / defaults}")
+
+    for rel, lists in (("manifest.json", ("rules", "skills")),
+                       ("config/freshness.json", ("entries",))):
+        if not (dest / rel).exists():
+            continue
+        merged, project, changed = read_json(PACK / rel), read_json(dest / rel), False
+        for key in lists:
+            pack_ids = {e["id"] for e in merged[key]}
+            # A manifest entry whose file was deleted is dropped, not carried along.
+            own = [e for e in project.get(key, []) if e["id"] not in pack_ids
+                   and ("path" not in e or (dest / e["path"]).exists())]
+            if own:
+                merged[key] += own
+                changed = True
+                say(f"✓ kept the project's own {key} in {rel}: {', '.join(e['id'] for e in own)}")
+            if key == "entries" and defaults in keep:
+                # This date says when defaults.md was checked, so it stays with the kept file.
+                checked = {e["id"]: e for e in project.get(key, []) if e["id"] == "model-defaults"}
+                merged[key] = [checked.get(e["id"], e) for e in merged[key]]
+                changed = changed or bool(checked)
+        if changed:
+            keep[rel] = (json.dumps(merged, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return keep
+
+
 def copy_pack(target: Path) -> None:
     dest = target / ".agents"
     if dest.resolve() == PACK:
         return
     existed = dest.exists()
-    shutil.copytree(PACK, dest, dirs_exist_ok=True,
+    keep = project_config(dest)  # reads everything first, so a bad file stops us before copying
+
+    def copy(src: str, dst: str) -> str:
+        rel = Path(src).relative_to(PACK).as_posix()
+        if rel not in keep:
+            return shutil.copy2(src, dst)
+        content = keep[rel]
+        if content is not None:
+            Path(dst).write_bytes(content)
+        return dst
+
+    shutil.copytree(PACK, dest, dirs_exist_ok=True, copy_function=copy,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     if existed:
-        say("✓ updated .agents/ (files the pack has since dropped are not deleted; "
-            "validate reports any that matter)")
+        say("✓ updated .agents/ (files the pack has since dropped are not deleted)")
     else:
         say("✓ copied .agents/ into the project")
 
@@ -113,7 +172,12 @@ def main() -> int:
         return 2
 
     say(f"Installing the AI Rules & Skills pack into {target}\n")
-    copy_pack(target)
+    try:
+        copy_pack(target)
+    except json.JSONDecodeError as e:
+        say(f"error: manifest.json or config/freshness.json in {target / '.agents'} is not "
+            f"valid JSON ({e}). Fix it and re-run; nothing was changed.")
+        return 2
     merge_agents_md(target)
     update_gitignore(target)
     sync_rc = run("sync.py", target)
