@@ -1,0 +1,1 @@
+sh .agents/install.sh
